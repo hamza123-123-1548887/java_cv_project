@@ -48,7 +48,7 @@ public class GestionProfil extends JInternalFrame {
         this.add(help, BorderLayout.SOUTH);
 
 
-        //ebvent
+
         nom.addMouseListener(new EcouteurLabel(this));
         prenom.addMouseListener(new EcouteurLabel(this));
         pseudo.addMouseListener(new EcouteurLabel(this));
@@ -62,7 +62,8 @@ public class GestionProfil extends JInternalFrame {
         jtp = new JTabbedPane();
         model = new DefaultListModel<>();
         jl.setModel(model);
-        jl.setPreferredSize(new Dimension(200, 200));
+        jl.setPreferredSize(new Dimension(150, 200));
+
         jsp.setLeftComponent(jl);
         jsp.setRightComponent(jtp);
         this.add(jsp, BorderLayout.CENTER);
@@ -84,8 +85,10 @@ public class GestionProfil extends JInternalFrame {
                             exit = true;
                         }
                     }
-                    if (!exit)
+                    if (!exit){
                         jtp.addTab(ps, fp);
+                    }
+
                 }
                 if (e.getButton() == MouseEvent.BUTTON3) {
                     MyPopap pop1 = new MyPopap(GestionProfil.this);
@@ -119,8 +122,18 @@ public class GestionProfil extends JInternalFrame {
                 break;
         }
         if (!existe) {
-            model.addElement(ps.getText());
-            ps.setText("");
+            if (n.getText().trim().isEmpty() || p.getText().trim().isEmpty() || GestionProfil.this.ps.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Verifier votre donner (nom/prenom/pseudo)",
+                        "ERROR",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+            }
+            else{
+               model.addElement(ps.getText());
+               ps.setText("");}
         }
     }
 }
