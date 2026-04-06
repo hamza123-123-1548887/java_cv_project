@@ -12,6 +12,15 @@ public class Reader extends Thread {
     }
     public void run() {
         String msg;
+        while(!HandleClient.pret) {
+            try {
+
+                        this.sleep(20);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
         while (true) {
             BufferedReader br = null;
             try {
@@ -23,7 +32,7 @@ public class Reader extends Thread {
             try {
                 msg = br.readLine();
                 SocketsManager.diffuserMessage(msg);
-                System.out.println(msg+" hallo");
+                System.out.println(msg+" SR");
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }

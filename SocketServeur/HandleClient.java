@@ -8,6 +8,7 @@ import java.net.Socket;
 
 public class HandleClient extends Thread{
     Socket s;
+    public static boolean pret =false;
     public HandleClient(Socket s) {
         this.s = s;
     }
@@ -27,6 +28,7 @@ public class HandleClient extends Thread{
             CustomSocket cs=new CustomSocket(id,s);
             SocketsManager.list_of_socket.add(cs);
             System.out.println(id);
+            pret=true;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -20,6 +20,7 @@ public class Server {
                     HandleClient hc = new HandleClient(s);
                     hc.start();
 
+
                     Reader r = new Reader(s);
                     r.start();
 
