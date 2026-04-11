@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="attachments2">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/out/production/tps_java/IHM/attachments.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

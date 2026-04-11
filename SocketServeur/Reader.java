@@ -1,43 +1,51 @@
 package IHM.SocketServeur;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.net.Socket;
 
 public class Reader extends Thread {
-    Socket s;
-    public Reader(Socket s) throws IOException {
-        this.s=s;
-    }
-    public void run() {
-        String msg;
-        while(!HandleClient.pret) {
-            try {
 
-                        this.sleep(20);
+    // ── original field ───────────────────────────────────────────
+    Socket s;
+    private HandleClient hc; // reference to THIS client's HandleClient
+
+    public Reader(Socket s, HandleClient hc) throws IOException {
+        this.s  = s;
+        this.hc = hc;
+    }
+
+    public void run() {
+        // ── original logic: wait until THIS client's id is registered ──
+        while (!hc.pret) {
+            try {
+                this.sleep(20);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
         }
 
-        while (true) {
-            BufferedReader br = null;
-            try {
-                br = new BufferedReader(new InputStreamReader(s.getInputStream()));
-            } catch (IOException e) {
-                    throw new RuntimeException(e);
-            }
+        BufferedReader br;
+        try {
+            br = new BufferedReader(new InputStreamReader(s.getInputStream()));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
+        while (true) {
             try {
-                msg = br.readLine();
+                String msg = br.readLine();
+                if (msg == null) break; // client disconnected
                 SocketsManager.diffuserMessage(msg);
-                System.out.println(msg+" SR");
+
+                // replaces: System.out.println(msg + " SR")
+                if (Server.getInstance() != null) {
+                    Server.getInstance().log("MSG: " + msg);
+                } else {
+                    System.out.println(msg + " SR");
+                }
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-
-
         }
     }
 }

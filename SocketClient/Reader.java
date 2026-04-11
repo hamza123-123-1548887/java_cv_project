@@ -1,40 +1,53 @@
 package IHM.SocketClient;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import javax.swing.*;
+import java.io.*;
 import java.net.Socket;
 
 public class Reader extends Thread {
+
+    // ── original field ───────────────────────────────────────────
     Socket s;
 
-    public Reader(Socket s) throws IOException {
-        this.s = s;
+    // ── GUI field (replaces System.out) ──────────────────────────
+    private JTextArea chatArea;
+
+    public Reader(Socket s, JTextArea chatArea) throws IOException {
+        this.s        = s;
+        this.chatArea = chatArea;
     }
 
+    // called after chatArea is built
+    public void setChatArea(JTextArea chatArea) {
+        this.chatArea = chatArea;
+    }
+
+    @Override
     public void run() {
-        while (true) {
-            BufferedReader br = null;
+        // ── original logic: loop forever and read lines ──────────
+        BufferedReader br;
         try {
             br = new BufferedReader(new InputStreamReader(s.getInputStream()));
-        } catch (
-                IOException e) {
-            try {
-                throw new RuntimeException(e);
-            } catch (RuntimeException ex) {
-                throw new RuntimeException(ex);
-            }
-        }
-        String line = null;
-        try {
-            line = br.readLine();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        System.out.println(line);
 
+        while (true) {
+            String line;
+            try {
+                line = br.readLine();           // original: br.readLine()
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+
+            // ── original: System.out.println(line) ───────────────
+            final String msg = line;
+            SwingUtilities.invokeLater(() -> {
+                if (chatArea != null && msg != null) {
+                    chatArea.append("📨 " + msg + "\n");
+                    chatArea.setCaretPosition(chatArea.getDocument().getLength());
+                }
+            });
+        }
     }
 }
-
-}
-
